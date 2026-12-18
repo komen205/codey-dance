@@ -89,6 +89,28 @@ final class Codey {
         }
     }
 
+    /// Two alternating notes drift upward over two beats. Their alpha
+    /// fades at both ends of the loop, leaving the desktop visible.
+    private func note(_ g: CGContext, right: Bool, pose: Pose) {
+        let beat = Double(pose.count) + pose.phase + (right ? 1 : 0)
+        let t = beat.truncatingRemainder(dividingBy: 2) / 2
+        let x = right ? 211.0 : 24.0
+        let y = right ? 117.0 : 127.0
+        g.saveGState()
+        g.translateBy(x: x + sin(2 * .pi * t) * 5, y: y - 70 * t)
+        g.rotate(by: right ? 0.21 : -0.18)
+        g.setAlpha(pow(sin(.pi * t), 0.7))
+        if right {
+            g.setFillColor(red: 170 / 255, green: 1, blue: 218 / 255, alpha: 1)
+        } else {
+            g.setFillColor(red: 246 / 255, green: 167 / 255, blue: 1, alpha: 1)
+        }
+        g.fillEllipse(in: CGRect(x: -9, y: -3, width: 14, height: 11))
+        g.fill(CGRect(x: 1, y: -18, width: 4, height: 20))
+        g.fill(CGRect(x: 1, y: -18, width: 12, height: 5))
+        g.restoreGState()
+    }
+
     func draw(_ g: CGContext, pose: Pose) {
         g.saveGState()
         g.interpolationQuality = .none
@@ -115,5 +137,7 @@ final class Codey {
         sleeve(g, pose: pose, left: true)
         sleeve(g, pose: pose, left: false)
         g.restoreGState()
+        note(g, right: false, pose: pose)
+        note(g, right: true, pose: pose)
     }
 }

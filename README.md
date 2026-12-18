@@ -4,7 +4,7 @@
 
 A macOS menu bar app that makes Codey dance to music playing on your Mac. Codey steps, waves, and jumps to the beat, then rests and blinks when the music pauses.
 
-The character appears in a transparent window above ChatGPT’s floating controls. You can move the pointer over Codey without interrupting the dance, and clicks pass through to the app underneath.
+Green and purple notes float beside Codey on a transparent background while the music plays. You can move the pointer over Codey without interrupting the dance, and clicks pass through to the app underneath.
 
 **Requirements** — Apple silicon, macOS 15 or later, the ChatGPT desktop app with floating controls, and a recent Xcode or Swift toolchain with the macOS SDK.
 

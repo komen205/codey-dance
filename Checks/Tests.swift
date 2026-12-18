@@ -10,6 +10,7 @@ struct Tests {
         checkMotion()
         checkPanel()
         checkContinuousDrawing()
+        checkNotes()
         print("All checks passed.")
     }
 
@@ -111,6 +112,32 @@ struct Tests {
         precondition(blinks > 0 && liveFrames == 320)
         precondition(CodeyFrame.visible(pose: nil, listening: false, time: 0) == nil)
         print("540 dance and idle frames remain visible, with transparent edges. Stop hides the dancer.")
+    }
+
+    static func checkNotes() {
+        let codey = Codey(url: URL(fileURLWithPath: "Codey.webp"))!
+        let canvas = CGContext(
+            data: nil, width: 240, height: 240, bitsPerComponent: 8, bytesPerRow: 960,
+            space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
+        )!
+        let bounds = CGRect(x: 0, y: 0, width: 240, height: 240)
+        canvas.translateBy(x: 0, y: 240)
+        canvas.scaleBy(x: 1, y: -1)
+        let bytes = canvas.data!.assumingMemoryBound(to: UInt8.self)
+        func pixel(_ x: Int, _ y: Int) -> UnsafeMutablePointer<UInt8> {
+            bytes + y * 960 + x * 4
+        }
+        canvas.clear(bounds)
+        codey.draw(canvas, frame: .step(Pose(beat: 0.5, energy: 1, amount: 1)))
+        let violet = pixel(27, 112)
+        let mint = pixel(204, 67)
+        precondition(violet[3] > 170 && violet[0] > violet[1] && violet[2] > violet[1])
+        precondition(mint[3] > 170 && mint[1] > mint[2] && mint[2] > mint[0])
+        precondition(pixel(25, 180)[3] == 0 && pixel(207, 176)[3] == 0)
+        canvas.clear(bounds)
+        codey.draw(canvas, frame: .resting(blink: false))
+        precondition(violet[3] == 0 && mint[3] == 0)
+        print("Purple and green notes appear only during the dance. Background remains transparent.")
     }
 
     static func checkPanel() {
