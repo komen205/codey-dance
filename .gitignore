@@ -1,0 +1,19 @@
+# Local builds and generated artwork
+*.app/
+*.dSYM/
+*.xcresult/
+.build/
+build/
+DerivedData/
+artwork.??????/
+/locate
+/demo
+/frames.png
+/preview.png
+/icon.png
+
+# macOS and editor state
+.DS_Store
+._*
+xcuserdata/
+*.xcuserstate
